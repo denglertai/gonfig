@@ -4,7 +4,7 @@ package:
   version: 0.4.0
   epoch: 0
   description: |
-    Fills config files (YAML, JSON, XML, properties, plain text) with environment variables and secrets, escaped as each format requires.
+    Fills config files (YAML, JSON, TOML, XML, properties, dotenv, INI, plain text) with environment variables and secrets, escaped as each format requires.
   target-architecture:
     - amd64
     - x86_64
