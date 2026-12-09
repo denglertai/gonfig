@@ -29,6 +29,13 @@
           "groupName": "indirect Go dependencies",
           "schedule": ["* 0-5 * * 1"],
           "postUpdateOptions": ["gomodTidy"]
+       },
+       {
+          "description": "A major version of a Go module has a new module path, so updating an indirect dependency to it only swaps the module in go.mod while the direct dependencies still require the old one",
+          "matchManagers": ["gomod"],
+          "matchDepTypes": ["indirect"],
+          "matchUpdateTypes": ["major"],
+          "enabled": false
        }
     ]
  }
