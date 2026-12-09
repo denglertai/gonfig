@@ -1,6 +1,6 @@
 module github.com/denglertai/gonfig/plugins/dummy
 
-go 1.27
+go 1.27.3
 
 require github.com/denglertai/gonfig v0.0.0
 
