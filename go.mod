@@ -7,7 +7,7 @@ toolchain go1.27.5
 
 require (
 	github.com/beevik/etree v1.8.1
-	github.com/bzick/tokenizer v1.5.1
+	github.com/bzick/tokenizer v1.5.2
 	github.com/gkampitakis/go-snaps v0.5.26
 	github.com/pelletier/go-toml/v2 v2.4.3
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
