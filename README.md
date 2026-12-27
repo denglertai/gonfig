@@ -152,6 +152,8 @@ Use `-i` to update the file in place or `-o` to write to another file, see [conf
 
 ### YAML
 
+An empty YAML file produces empty output without adding a document.
+
 `app.yaml`:
 ```yaml
 # Database settings
