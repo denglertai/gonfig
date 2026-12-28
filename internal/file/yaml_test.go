@@ -13,6 +13,21 @@ import (
 	"go.yaml.in/yaml/v4"
 )
 
+// TestYamlEmptyFile checks that processing a zero-byte input neither fails nor creates a YAML document.
+func TestYamlEmptyFile(t *testing.T) {
+	handler := NewYamlConfigFileHandler()
+	assert.NoError(t, handler.Read(strings.NewReader("")))
+	entries, err := handler.Process()
+	assert.NoError(t, err)
+	for range entries {
+		t.Fatal("unexpected entry in empty YAML file")
+	}
+
+	var output bytes.Buffer
+	assert.NoError(t, handler.Write(&output))
+	assert.Empty(t, output.String())
+}
+
 // TestYamlProcessor reads a YAML file, counts its entries and writes it back unchanged
 func TestYamlProcessor(t *testing.T) {
 	wd, err := os.Getwd()

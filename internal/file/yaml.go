@@ -1,6 +1,7 @@
 package file
 
 import (
+	"bufio"
 	"cmp"
 	"errors"
 	"fmt"
@@ -227,6 +228,7 @@ func (y *YamlConfigEntry) IsKey() bool {
 // YamlConfigFileHandler represents a configuration file handler.
 // It operates on the YAML node tree, so comments, key order and styles are preserved.
 type YamlConfigFileHandler struct {
+	empty     bool
 	documents []*yaml.Node
 	entries   []ConfigEntry
 	// document is the index of the document whose entries are collected, see YamlConfigEntry.document
@@ -261,7 +263,17 @@ func NewYamlConfigFileHandler() *YamlConfigFileHandler {
 
 // Read reads the configuration file, including all documents of a multi-document file
 func (y *YamlConfigFileHandler) Read(source io.Reader) error {
-	decoder := yaml.NewDecoder(source)
+	// A comment-only stream also decodes to zero documents. Treating it as an empty file would erase the comments.
+	reader := bufio.NewReaderSize(source, 1)
+	_, err := reader.Peek(1)
+	y.empty = errors.Is(err, io.EOF)
+	if y.empty {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	decoder := yaml.NewDecoder(reader)
 	for {
 		document := &yaml.Node{}
 		err := decoder.Decode(document)
@@ -395,6 +407,10 @@ func (y *YamlConfigFileHandler) Process() (iter.Seq[ConfigEntry], error) {
 // Write writes the configuration entries to the target. It keeps the yaml v3 output, including its unlimited line
 // width, so that long lines are never wrapped
 func (y *YamlConfigFileHandler) Write(target io.Writer) error {
+	// Closing a dumper without a first document fails with "expected STREAM-START".
+	if y.empty {
+		return nil
+	}
 	if err := y.checkUTF8(); err != nil {
 		return err
 	}
